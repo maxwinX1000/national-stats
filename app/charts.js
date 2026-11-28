@@ -34,7 +34,11 @@ function svgOpen(w, h, label) {
 // `labelIndices` narrows the printed values to the given point indices
 // (e.g. first, last and the 2020 dip on a short home-page strip); by
 // default every point is labelled, as before.
-export function lineChart({ width = 640, height = 260, points, format, color = TEAL, labelIndices = null }) {
+// `yMin`/`yMax` narrow the axis (default: from 0, or the lowest value,
+// up to a rounded ceiling). A narrow axis is for series whose whole
+// range is small — poverty 9–11% — so the line still shows its shape;
+// the gridline labels always carry the real values, so the axis is honest.
+export function lineChart({ width = 640, height = 260, points, format, color = TEAL, labelIndices = null, yMin = null, yMax = null }) {
   const left = 52;
   const right = 14;
   const top = 18;
@@ -42,8 +46,8 @@ export function lineChart({ width = 640, height = 260, points, format, color = T
   const innerW = width - left - right;
   const innerH = height - top - bottom;
   const vals = points.map((p) => p.value);
-  const topVal = roundCeil(Math.max(...vals) * 1.08);
-  const baseVal = Math.min(0, Math.min(...vals));
+  const topVal = yMax ?? roundCeil(Math.max(...vals) * 1.08);
+  const baseVal = yMin ?? Math.min(0, Math.min(...vals));
   const px = (i) => left + (i / (points.length - 1)) * innerW;
   const py = (v) => top + innerH - ((v - baseVal) / (topVal - baseVal)) * innerH;
   let grid = '';
@@ -150,8 +154,10 @@ export function versusChart({ width = 640, rows, format, aColor = TEAL, bColor =
     const y = 8 + i * rowH;
     const rowMax = Math.max(r.a, r.b);
     const fmt = r.format || format;
-    const wa = Math.max(2, (r.a / rowMax) * innerW);
-    const wb = Math.max(2, (r.b / rowMax) * innerW);
+    // A 6px minimum stub, so a tiny value's label reads as attached to a
+    // visible mark instead of floating at the start of its track.
+    const wa = Math.max(6, (r.a / rowMax) * innerW);
+    const wb = Math.max(6, (r.b / rowMax) * innerW);
     out += `<text x="${left - 10}" y="${y + 24}" text-anchor="end" font-size="12" fill="${INK}">${escText(r.label)}</text>`;
     out += `<rect x="${left}" y="${y}" width="${wa.toFixed(1)}" height="${barH}" rx="4" fill="${aColor}"/>`;
     out += `<text x="${left + wa + 8}" y="${y + 11}" font-size="12" font-weight="700" fill="${INK}">${escText(fmt(r.a))}</text>`;

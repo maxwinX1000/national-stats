@@ -66,11 +66,11 @@ export const HEADLINE = [
   {
     id: 'hdi',
     label: 'Human Development Index',
-    value: '75.02',
+    value: '76.59',
     unit: 'out of 100',
-    detail: 'High human development, up 0.63 points',
+    detail: 'High human development, up 0.69 points',
     source: 'BPS',
-    year: 2024,
+    year: 2026,
   },
 ];
 
@@ -171,7 +171,7 @@ export const PROVINCES = [
   { name: 'Papua Selatan', short: 'Papsel', capital: 'Merauke', island: 'Papua', pop: 0.54, area: 127280, gx: 12, gy: 3, hdi: 68.86, poverty: 19.35 },
   { name: 'Papua Tengah', short: 'Papteng', capital: 'Nabire', island: 'Papua', pop: 1.37, area: 66130, gx: 11, gy: 2, hdi: 60.25, poverty: 27.6 },
   { name: 'Papua Pegunungan', short: 'Papgun', capital: 'Wamena', island: 'Papua', pop: 1.46, area: 51213, gx: 12, gy: 2, hdi: 54.43, poverty: 29.66 },
-  { name: 'Papua Barat Daya', short: 'PBD', capital: 'Sorong', island: 'Papua', pop: 0.62, area: 38167, gx: 11, gy: 1, hdi: 69.65, poverty: 16.95 },
+  { name: 'Papua Barat Daya', short: 'PBDaya', capital: 'Sorong', island: 'Papua', pop: 0.62, area: 38167, gx: 11, gy: 1, hdi: 69.65, poverty: 16.95 },
 ];
 
 // Largest cities, BPS mid-2024 official estimates (millions).
@@ -186,6 +186,18 @@ export const CITIES = [
   { name: 'Palembang', pop: 1.72 },
   { name: 'Semarang', pop: 1.7 },
   { name: 'Makassar', pop: 1.42 },
+];
+
+// GDP per capita (current US$), World Bank WDI 2024 — Indonesia and its
+// five ASEAN neighbours, each value verified against the WDI API,
+// November 2026. (Malaysia is 11,874, not the 13,142 sometimes quoted.)
+export const ASEAN_GDP_PC = [
+  { name: 'Singapore', value: 94897 },
+  { name: 'Malaysia', value: 11874 },
+  { name: 'Thailand', value: 7387 },
+  { name: 'Indonesia', value: 4925 },
+  { name: 'Vietnam', value: 4717 },
+  { name: 'Philippines', value: 3985 },
 ];
 
 // Poverty rate, BPS (percent of population, March each year).
@@ -237,6 +249,7 @@ export const HDI_SERIES = [
   { year: 2023, hdi: 74.39 },
   { year: 2024, hdi: 75.02 },
   { year: 2025, hdi: 75.9 },
+  { year: 2026, hdi: 76.59 },
 ];
 
 export const HDI_DIMENSIONS = [
@@ -330,6 +343,6 @@ export const METHOD_NOTES = [
   'Provincial populations are BPS mid-year estimates. Densities are computed from population divided by official provincial area. The 38 provincial figures add up to about 283.1 million, against the World Bank national total of 283.5 million — the small gap is the difference between two published estimates.',
   'Poverty follows the BPS cost-of-basic-needs method: the poverty line is the cost of a minimum food basket plus essential non-food spending. The decade chart uses the March reading each year so the points are comparable.',
   'The cartogram is a schematic tile grid, not a map: every province gets one equal tile, placed roughly where it sits in the country. It can be shaded by population share, by Human Development Index, or by poverty rate — the tile value shown follows the shading.',
-  'Provincial Human Development Index is the BPS 2024 release (15 November 2024); provincial poverty is the BPS September 2024 reading, the same vintage as the national 8.57% already on this site. National HDI is 75.02 and national poverty is 8.57% for comparison.',
+  'Provincial Human Development Index is the BPS 2024 release (15 November 2024); provincial poverty is the BPS September 2024 reading, the same vintage as the national 8.57% already on this site. National HDI was 75.02 in 2024 and 76.59 in 2026 (BPS releases of 15 November 2024 and 5 November 2026); national poverty is 8.57% (September 2024) for comparison.',
   'All figures were compiled in November 2026 from the releases listed above. Where a newer release exists for an indicator, the newest verified value is the one shown.',
 ];

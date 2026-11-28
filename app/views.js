@@ -7,7 +7,7 @@ import {
   COUNTRY, HEADLINE, GDP_SERIES, POP_SERIES, AGE_STRUCTURE, SECTORS,
   EXPENDITURE, PROVINCES, CITIES, POVERTY_SERIES, POVERTY_DECADE,
   POVERTY_DETAIL, HDI_SERIES, HDI_DIMENSIONS, JOBS, UNEMPLOYMENT_SERIES,
-  INFLATION_SERIES, HEALTH_EDU, TRADE, SOURCES, METHOD_NOTES,
+  INFLATION_SERIES, HEALTH_EDU, TRADE, ASEAN_GDP_PC, SOURCES, METHOD_NOTES,
 } from './data.js';
 
 function esc(s) {
@@ -72,15 +72,23 @@ export function viewHome() {
       <span><strong>${esc(COUNTRY.provinces)}</strong> provinces</span>
       <span><strong>${esc(COUNTRY.regenciesCities)}</strong> regencies &amp; cities</span>
       <span><strong>${esc(COUNTRY.islands)}</strong> islands</span>
-      <span><strong>${esc(COUNTRY.capital)}</strong> is the capital</span>
+      <span class="fact-capital"><strong>${esc(COUNTRY.capital)}</strong> is the capital</span>
     </div>
   </section>
   ${kpiCards()}
-  <section class="card gdp-strip">
-    <h2>GDP, 2014–2024</h2>
-    <p class="card-sub">From $890.8B to $1,396.3B — up every year except the 2020 pandemic dip.</p>
-    ${lineChart({ width: 960, height: 100, points: gdpPoints, format: (v) => `$${Math.round(v)}B`, labelIndices: [0, 6, 10] })}
-    ${srcLine('World Bank — World Development Indicators', 2024)}
+  <section class="grid2 twin-strips">
+    <article class="card twin-strip">
+      <h2>GDP, 2014–2024</h2>
+      <p class="card-sub">From $890.8B to $1,396.3B, up every year except 2020.</p>
+      ${lineChart({ width: 480, height: 108, points: gdpPoints, format: (v) => `$${Math.round(v)}B`, labelIndices: [0, 6, 10] })}
+      ${srcLine('World Bank — World Development Indicators', 2024)}
+    </article>
+    <article class="card twin-strip">
+      <h2>Poverty rate, 2014–2024</h2>
+      <p class="card-sub">March readings — down from 11.25% to 9.03%.</p>
+      ${lineChart({ width: 480, height: 108, points: POVERTY_DECADE.map((d) => ({ label: String(d.year), value: d.value })), format: (v) => `${v.toFixed(2)}%`, color: '#2e7d5b', labelIndices: [0, 6, 10], yMin: 8, yMax: 12 })}
+      ${srcLine('BPS — Statistics Indonesia, Poverty Profile', 'Mar 2014–2024')}
+    </article>
   </section>
   <section class="grid2">
     <article class="card">
@@ -197,6 +205,12 @@ export function viewEconomy(state) {
       <h3 class="mini">Trade &amp; investment</h3>
       <ul class="facts">${TRADE.map((t) => `<li><strong>${esc(t.value)}</strong> — ${esc(t.name)} <span class="fsrc">${esc(t.source)}, ${esc(t.year)}</span></li>`).join('')}</ul>
     </article>
+  </section>
+  <section class="card">
+    <h2>GDP per capita: Indonesia and its neighbours, 2024</h2>
+    <p class="card-sub">Current US$ per person. Singapore earns about nineteen times Indonesia per head; the Philippines and Vietnam sit just below it.</p>
+    ${hbarChart({ items: ASEAN_GDP_PC.map((c) => ({ label: c.name, value: c.value })), format: (v) => `$${Math.round(v).toLocaleString('en-US')}` })}
+    ${srcLine('World Bank — World Development Indicators, GDP per capita (current US$)', 2024)}
   </section>`;
 }
 
@@ -268,13 +282,13 @@ export function viewPrices() {
 export function viewPeople() {
   return `
   <section class="pagehead"><h1>Health &amp; education</h1>
-  <p class="lede">Human Development Index 75.02 (BPS, 2024) — up from 68.90 in 2014. Indonesians live longer and stay in school longer than ever.</p></section>
+  <p class="lede">Human Development Index 76.59 (BPS, 2026) — up from 68.90 in 2014. Indonesians live longer and stay in school longer than ever.</p></section>
   <section class="grid2">
     <article class="card">
       <h2>Human Development Index</h2>
-      <p class="card-sub">BPS index, 2014–2025. Every year in the decade rose.</p>
+      <p class="card-sub">BPS index, 2014–2026. Every year since 2014 rose.</p>
       ${lineChart({ points: HDI_SERIES.map((d) => ({ label: String(d.year), value: d.hdi })), format: (v) => v.toFixed(2), color: '#2e7d5b' })}
-      ${srcLine('BPS — Statistics Indonesia, Human Development Index', '2014–2025')}
+      ${srcLine('BPS — Statistics Indonesia, Human Development Index', '2014–2026')}
       <ul class="facts">${HDI_DIMENSIONS.map((d) => `<li><strong>${esc(d.value)}</strong> — ${esc(d.name)} <span class="fsrc">${esc(d.source)}, ${esc(d.year)}</span></li>`).join('')}</ul>
     </article>
     <article class="card">
@@ -422,9 +436,9 @@ export function viewCompare(state) {
   const infA = INFLATION_SERIES.find((d) => d.year === yearA);
   const infB = INFLATION_SERIES.find((d) => d.year === yearB);
   return `
-  <section class="pagehead"><h1>Compare</h1>
+  <section class="pagehead compare-head"><h1>Compare</h1>
   <p class="lede">Two provinces side by side, or two years of the whole country.</p></section>
-  <section class="card">
+  <section class="card compare-card">
     <h2>Province vs province</h2>
     <div class="compare-pickers">
       <label>A <select id="cmp-a">${provinceOptions(provA.name)}</select></label>
@@ -435,7 +449,7 @@ export function viewCompare(state) {
     <div class="versus-key"><span><span class="sw" style="background:#0e4f5c"></span>${esc(provA.name)}</span><span><span class="sw" style="background:#e8a13a"></span>${esc(provB.name)}</span></div>
     ${versusChart({
       width: 800,
-      rowH: 44,
+      rowH: 40,
       rows: [
         { label: 'Population', a: provA.pop, b: provB.pop, format: (v) => `${v.toFixed(2)}M` },
         { label: 'Density /km²', a: provA.density, b: provB.density, format: (v) => `${Math.round(v).toLocaleString('en-US')}` },

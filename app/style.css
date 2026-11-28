@@ -88,7 +88,12 @@ h1 em { font-style: normal; color: var(--teal); }
 .compare-pickers label { font-weight: 700; display: flex; gap: 8px; align-items: center; }
 .compare-pickers select { font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; max-width: 240px; }
 .vs { font-family: Georgia, serif; font-style: italic; color: var(--muted); font-size: 18px; }
-.versus-key { display: flex; gap: 22px; flex-wrap: wrap; font-size: 14px; margin: 4px 0 8px; }
+.versus-key { display: flex; gap: 22px; flex-wrap: wrap; font-size: 14px; margin: 2px 0 6px; }
+
+/* Compare page: tighten the card top so the computed verdict fits in frame. */
+.compare-head { padding-top: 14px; }
+.compare-card .compare-pickers { margin: 4px 0; }
+.compare-card .card-sub { margin-bottom: 6px; }
 
 /* Cartogram */
 .cartogram { overflow-x: auto; }
@@ -154,6 +159,12 @@ footer p { margin: 6px 0; }
 .gdp-strip .card-sub { margin-bottom: 2px; }
 .gdp-strip .src { margin-top: 2px; }
 
+/* Home twin decade strips: two compact charts side by side, same sizing. */
+.twin-strip { padding: 8px 22px 6px; }
+.twin-strip h2 { font-size: 20px; }
+.twin-strip .card-sub { margin-bottom: 2px; }
+.twin-strip .src { margin-top: 2px; }
+
 /* Phone */
 @media (max-width: 760px) {
   h1 { font-size: 30px; }
@@ -167,6 +178,9 @@ footer p { margin: 6px 0; }
   #nav { display: none; margin-left: 0; flex-basis: 100%; }
   .top-in.nav-open #nav { display: flex; }
   .eb-tail { display: none; }
+  .hero-facts { gap: 8px; font-size: 12px; }
+  .hero-facts strong { font-size: 15px; }
+  .hero-facts .fact-capital { display: none; }
   .hero { padding-top: 10px; }
   .donut-wrap svg { width: 180px; }
   .toolbar input[type="search"] { min-width: 0; }
