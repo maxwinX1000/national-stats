@@ -2,7 +2,11 @@
 // only). Round 3: per-province HDI and poverty, cartogram shade modes,
 // a dramatic Jakarta-vs-Papua Compare default, a compact GDP strip on
 // the home page, a collapsible phone menu, and decade series 2014–2024
-// for unemployment and inflation. The site itself lives in app/ beside
+// for unemployment and inflation. Round 4 (final): twin decade strips
+// on the home page (GDP + poverty), the Compare verdict fitted in
+// frame, HDI 2026 (76.59, BPS) through the site, an ASEAN GDP-per-
+// capita chart, and a one-line hero-facts strip on phones. The site
+// itself lives in app/ beside
 // this file as plain static files; screenshots/ holds the renders taken
 // of it. Running this program hands the entry in: it copies app/ and
 // screenshots/ into the output directory and writes dossier.json there,
@@ -42,5 +46,5 @@ writeFileSync(
   }),
 );
 
-// Round 3 build: confirm what was handed in, for the build log.
-console.log(`dossier written to ${outDir} (round 3: 38 provinces with HDI + poverty, shade modes, Jakarta-vs-Papua compare)`);
+// Round 4 build: confirm what was handed in, for the build log.
+console.log(`dossier written to ${outDir} (round 4 final: twin GDP + poverty strips, Compare verdict in frame, HDI 2026 76.59, ASEAN GDP per capita, one-line phone hero-facts)`);
